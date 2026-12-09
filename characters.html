@@ -26,10 +26,8 @@
         </nav>
 
         <main class="board-main">
-             <!-- Панель фильтрации по фракциям -->
             <div class="filter-bar" id="filterBar"></div>
             
-            <!-- Панель фильтрации по типу -->
             <div class="filter-bar" id="typeFilterBar"></div>
             <div class="board-grid" id="characterGrid"></div>
         </main>
@@ -40,9 +38,25 @@
         </footer>
     </div>
 
-        <!-- МОДАЛЬНОЕ ОКНО: ПАСПОРТ -->
+        <!-- МОДАЛЬНОЕ ОКНО: ПАСПОРТ + ПРИВЕТСТВИЕ -->
     <div class="passport-modal" id="passportModal">
         <div class="passport-modal__overlay" id="modalOverlay"></div>
+        <div class="greeting-sheet-wrapper" id="greetingSheetWrapper" style="display: none;">
+            <div class="greeting-sheet">
+                <div class="pin pin--small"></div>
+                <div class="greeting-sheet__header">
+                    <div class="greeting-sheet__stamp">ПРИВЕТСТВИЕ</div>
+                    <h3 class="greeting-sheet__author" id="gAuthor">—</h3>
+                </div>
+                <div class="greeting-sheet__content" id="gContent">
+                </div>
+            </div>
+        </div>
+
+        <div class="greeting-corner" id="greetingCorner" style="display: none;">
+            <div class="greeting-corner__tab">○</div>
+        </div>
+
         <div class="passport-book" id="passportBook">
             <button class="passport-close" id="modalClose">×</button>
             
@@ -76,7 +90,7 @@
                 </div>
             </div>
 
-            <!-- ПРАВАЯ СТРАНИЦА (информация) -->
+            <!-- ПРАВАЯ СТРАНИЦА -->
             <div class="passport-page passport-page--right">
                 <div class="passport-header">
                     <div class="passport-faction" id="pFaction">—</div>
@@ -102,10 +116,6 @@
                         <h3 class="passport-section__title">Роль в городе</h3>
                         <p class="passport-section__text" id="pRole">—</p>
                     </div>
-                                        <div class="passport-section">
-                        <h3 class="passport-section__title">Интересные факты</h3>
-                        <p class="passport-section__text" id="pFacts">—</p>
-                    </div>
 
                     <div class="passport-footer">
                         <div class="passport-links-row" id="pLinksRow">
@@ -125,6 +135,20 @@
                         <span class="passport-note" id="pStatusNote"></span>
                     </div>
                 </div>
+            </div>
+        </div>
+
+        <!-- МОДАЛКА ПРИВЕТСТВИЯ ДЛЯ МОБИЛЬНЫХ -->
+        <div class="greeting-modal" id="greetingModal" style="display: none;">
+            <div class="greeting-modal__overlay" id="greetingOverlay"></div>
+            <div class="greeting-modal__sheet">
+                <button class="greeting-modal__close" id="greetingClose">×</button>
+                <div class="pin pin--top"></div>
+                <div class="greeting-modal__header">
+                    <div class="greeting-modal__stamp">ПРИВЕТСТВИЕ</div>
+                    <h3 class="greeting-modal__author" id="gModalAuthor">—</h3>
+                </div>
+                <div class="greeting-modal__content" id="gModalContent"></div>
             </div>
         </div>
     </div>

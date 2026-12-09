@@ -1,12 +1,4 @@
 /* ============================================================
-   ГЛАВНЫЙ СКРИПТ АРХИВА PROVIDENCE (js/script.js)
-   
-   Отвечает за:
-   1. Кнопки фильтрации персонажей по категориям и типу
-   2. Отрисовку карточек персонажей с печатью статуса
-   3. Умную сортировку (alive в начале, остальные по алфавиту)
-   4. Открытие и заполнение паспорта
-   5. Автоподстановку картинок
    ============================================================ */
 
 let currentCategoryFilter = 'all';
@@ -250,21 +242,20 @@ function setupModal() {
     const modal = document.getElementById('passportModal');
     const overlay = document.getElementById('modalOverlay');
     const closeBtn = document.getElementById('modalClose');
+    const greetingWrapper = document.getElementById('greetingSheetWrapper');
 
     const closeModal = () => {
         modal.classList.remove('is-open');
         document.body.style.overflow = '';
+        if (greetingWrapper) greetingWrapper.style.display = 'none'; // ← скрываем лист
     };
 
     closeBtn.addEventListener('click', closeModal);
     overlay.addEventListener('click', closeModal);
     document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && modal.classList.contains('is-open')) {
-            closeModal();
-        }
+        if (e.key === 'Escape' && modal.classList.contains('is-open')) closeModal();
     });
 }
-
 /* ----------------------------------------------------------
    5. ОТКРЫТИЕ И ЗАПОЛНЕНИЕ ПАСПОРТА
    ---------------------------------------------------------- */
@@ -284,7 +275,7 @@ function openPassport(charId) {
         if (el) el.style.display = display;
     };
 
-    
+    // 1. Имя + профессия
     const leaderIcon = char.is_leader ? ' ✦' : '';
     setText('pName', char.name + leaderIcon);
     setText('pProfession', char.profession);
@@ -294,15 +285,15 @@ function openPassport(charId) {
         factionEl.innerHTML = `<span style="color: ${cat.color}; font-size: 16px;">${cat.symbol}</span> ${cat.name}`;
     }
 
-    
+    // 2. NPC-печать
     setDisplay('pNpcStamp', char.is_npc ? 'inline-block' : 'none');
 
-    
-    const showStatus = status.id !== 'alive';
+    // 3. Печать статуса
+    const isDeceased = status.id !== 'alive';
     ['pStatusStamp', 'pMobileStatusStamp'].forEach(id => {
         const el = document.getElementById(id);
         if (el) {
-            if (showStatus) {
+            if (isDeceased) {
                 el.textContent = status.text.toUpperCase();
                 el.style.color = status.color;
                 el.style.display = 'block';
@@ -312,7 +303,7 @@ function openPassport(charId) {
         }
     });
 
-    
+    // 4. Рейтинг-стикер
     ['pRatingSticker', 'pMobileRatingSticker'].forEach((stickerId, index) => {
         const stickerEl = document.getElementById(stickerId);
         if (stickerEl) {
@@ -333,13 +324,20 @@ function openPassport(charId) {
         }
     });
 
-    
+    // 5. Фото (десктоп) + сепия-фильтр для неживых
     const photoContainer = document.getElementById('pPhoto');
     if (photoContainer) {
         const oldStamp = photoContainer.querySelector('.passport-photo__stamp');
         const oldImg = photoContainer.querySelector('img');
         if (oldStamp) oldStamp.remove();
         if (oldImg) oldImg.remove();
+        
+        // Сепия-фильтр для неактивных
+        if (isDeceased) {
+            photoContainer.classList.add('is-deceased');
+        } else {
+            photoContainer.classList.remove('is-deceased');
+        }
         
         if (char.avatar) {
             const img = document.createElement('img');
@@ -363,13 +361,19 @@ function openPassport(charId) {
         }
     }
 
-    
+    // 6. Фото (мобильная версия) + сепия-фильтр
     const mobilePhotoContainer = document.getElementById('pMobilePhoto');
     if (mobilePhotoContainer) {
         const oldMStamp = mobilePhotoContainer.querySelector('.passport-photo__stamp');
         const oldMImg = mobilePhotoContainer.querySelector('img');
         if (oldMStamp) oldMStamp.remove();
         if (oldMImg) oldMImg.remove();
+        
+        if (isDeceased) {
+            mobilePhotoContainer.classList.add('is-deceased');
+        } else {
+            mobilePhotoContainer.classList.remove('is-deceased');
+        }
         
         if (char.avatar) {
             const mImg = document.createElement('img');
@@ -393,14 +397,13 @@ function openPassport(charId) {
         }
     }
 
-    
+    // 7. Текстовые блоки
     setText('pBiography', char.biography || 'Данные засекречены или отсутствуют.');
     setText('pAppearance', char.appearance || 'Нет описания.');
     setText('pCharacter', char.character || 'Нет описания.');
     setText('pRole', char.role_in_city || 'Нет данных.');
-    setText('pFacts', char.facts || 'Нет данных.');
 
-    
+    // 8. Кнопки ссылок
     const setupLink = (btnId, link) => {
         const btn = document.getElementById(btnId);
         if (btn) {
@@ -416,7 +419,7 @@ function openPassport(charId) {
     setupLink('pDiscussionLink', char.discussion_link);
     setupLink('pLoreLink', char.lore_link);
 
-    
+    // 9. Примечание
     const statusNote = document.getElementById('pStatusNote');
     if (statusNote) {
         if (char.status_note) {
@@ -427,15 +430,78 @@ function openPassport(charId) {
         }
     }
 
-    
+    // 10. ПРИВЕТСТВИЕ
+const hasGreeting = char.greeting && char.greeting.trim() !== '';
+const greetingWrapper = document.getElementById('greetingSheetWrapper');
+const greetingCorner = document.getElementById('greetingCorner');
+
+if (hasGreeting && greetingWrapper && greetingCorner) {
+    setText('gAuthor', char.name);
+    const gContent = document.getElementById('gContent');
+    if (gContent) gContent.textContent = char.greeting;
+    greetingWrapper.style.display = 'block';
+    setText('gModalAuthor', char.name);
+    const gModalContent = document.getElementById('gModalContent');
+    if (gModalContent) gModalContent.textContent = char.greeting;
+    greetingCorner.style.display = 'block';
+} else if (greetingWrapper) {
+    greetingWrapper.style.display = 'none';
+    if (greetingCorner) greetingCorner.style.display = 'none';
+}
+
+    // 11. Открытие модального окна
     const modal = document.getElementById('passportModal');
     if (modal) {
         document.body.style.overflow = 'hidden';
         modal.classList.add('is-open');
     }
-    window.openPassport = openPassport;
 }
 
+/* ----------------------------------------------------------
+   12. НАСТРОЙКА МОДАЛКИ ПРИВЕТСТВИЯ (МОБИЛЬНАЯ)
+   ---------------------------------------------------------- */
+function setupGreetingModal() {
+    const corner = document.getElementById('greetingCorner');
+    const modal = document.getElementById('greetingModal');
+    const closeBtn = document.getElementById('greetingClose');
+    const overlay = document.getElementById('greetingOverlay');
+
+    if (!corner || !modal) return;
+
+    corner.addEventListener('click', () => {
+        modal.style.display = 'flex';
+        setTimeout(() => modal.classList.add('is-open'), 10);
+    });
+
+    const closeGreeting = () => {
+        modal.classList.remove('is-open');
+        setTimeout(() => {
+            modal.style.display = 'none';
+        }, 300);
+    };
+
+    closeBtn.addEventListener('click', closeGreeting);
+    overlay.addEventListener('click', closeGreeting);
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal.classList.contains('is-open')) {
+            closeGreeting();
+        }
+    });
+}
+
+const originalDOMContentLoaded = document.querySelector('[data-greeting-init]');
+if (!originalDOMContentLoaded) {
+    const initScript = document.createElement('script');
+    initScript.textContent = `
+        document.addEventListener('DOMContentLoaded', () => {
+            if (typeof setupGreetingModal === 'function') {
+                setupGreetingModal();
+            }
+        });
+    `;
+    initScript.setAttribute('data-greeting-init', 'true');
+    document.head.appendChild(initScript);
+}
 /* ----------------------------------------------------------
    6. АВТОПОДСТАНОВКА АВАТАРОВ
    ---------------------------------------------------------- */
@@ -447,3 +513,5 @@ function autoFillAvatars() {
         }
     });
 }
+
+window.openPassport = openPassport;
