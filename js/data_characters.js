@@ -29,7 +29,7 @@ window.CHARACTERS = [
     status_code: "npc",
     status_text_id: "alive",
     status_note: "",
-    avatar: "",
+    
     album_link: "",
     discussion_link: "",
     lore_link: "",
@@ -56,7 +56,7 @@ window.CHARACTERS = [
     status_code: "npc_inactive",
     status_text_id: "dead",
     status_note: "Застрелен неизвестным мужчиной недалеко от здания министерства культуры",
-    avatar: "",
+    
     album_link: "",
     discussion_link: "",
     lore_link: "",
@@ -83,7 +83,7 @@ window.CHARACTERS = [
     status_code: "npc",
     status_text_id: "alive",
     status_note: "",
-    avatar: "",
+    
     album_link: "",
     discussion_link: "",
     lore_link: "",
@@ -110,7 +110,7 @@ window.CHARACTERS = [
     status_code: "npc",
     status_text_id: "alive",
     status_note: "",
-    avatar: "",
+    
     album_link: "",
     discussion_link: "",
     lore_link: "",
@@ -133,10 +133,9 @@ window.CHARACTERS = [
     profession: "Сотрудник ИЦ «Феникс»",
     rating: 0,
     show_rating: true,
-    status_code: "active",
     status_text_id: "alive",
     status_note: "",
-    avatar: "",
+    
     album_link: "https://vk.ru/album-240633896_313641807",
     discussion_link: "https://vk.ru/topic-240633896_68087136?offset=0",
     lore_link: "",
@@ -162,10 +161,9 @@ window.CHARACTERS = [
     profession: "Фабрикант",
     rating: 0,
     show_rating: true,
-    status_code: "active",
     status_text_id: "alive",
     status_note: "",
-    avatar: "",
+    
     album_link: "https://vk.ru/album-240633896_313641954",
     discussion_link: "https://vk.ru/topic-240633896_68087151?offset=0",
     lore_link: "",
@@ -191,10 +189,9 @@ window.CHARACTERS = [
     profession: "Майор ТГП",
     rating: 0,
     show_rating: true,
-    status_code: "active",
     status_text_id: "alive",
     status_note: "",
-    avatar: "",
+    
     album_link: "https://vk.ru/album-240633896_313715239",
     discussion_link: "https://vk.ru/topic-240633896_68096589?offset=0",
     lore_link: "",
@@ -220,10 +217,9 @@ window.CHARACTERS = [
     profession: "Владелец частной библиотеки, писатель",
     rating: 0,
     show_rating: true,
-    status_code: "active",
     status_text_id: "alive",
     status_note: "",
-    avatar: "",
+    
     album_link: "https://vk.ru/album-240633896_313664025",
     discussion_link: "https://vk.ru/topic-240633896_68089042?offset=0",
     lore_link: "https://vk.ru/@providence_ask-dose-urgena-reinholca",
@@ -249,10 +245,9 @@ window.CHARACTERS = [
     profession: "Домохозяйка",
     rating: 0,
     show_rating: true,
-    status_code: "active",
     status_text_id: "alive",
     status_note: "",
-    avatar: "",
+
     album_link: "https://vk.ru/album-240633896_313664025",
     discussion_link: "https://vk.ru/topic-240633896_68089042?offset=0",
     lore_link: "",
@@ -277,10 +272,9 @@ window.CHARACTERS = [
     profession: "Врач общей практики, волонтёр",
     rating: 0,
     show_rating: true,
-    status_code: "active",
     status_text_id: "alive",
     status_note: "",
-    avatar: "",
+    
     album_link: "https://vk.ru/album-240633896_313734179",
     discussion_link: "https://vk.ru/topic-240633896_68104937",
     lore_link: "",
@@ -305,10 +299,9 @@ window.CHARACTERS = [
     profession: "[БЫВШИЙ] Ректор НИИ",
     rating: -30,
     show_rating: true,
-    status_code: "active",
     status_text_id: "dismissed",
     status_note: "Снят с поста за подозрения в коррупции",
-    avatar: "",
+    
     /*album_link: "https://vk.ru/album-240633896_313959130",
     discussion_link: "https://vk.ru/topic-240633896_69370252?offset=0",
     lore_link: "", */
@@ -333,10 +326,9 @@ window.CHARACTERS = [
   profession: "Домохозяйка",
   rating: 0,
   show_rating: true,
-  status_code: "active",
   status_text_id: "alive",
   status_note: "",
-  avatar: "",
+  
   album_link: "https://vk.ru/album-240633896_314077562",
   discussion_link: "https://vk.ru/topic-240633896_69525622?offset=0",
   lore_link: "",
@@ -362,10 +354,8 @@ window.CHARACTERS = [
     profession: "Воровка, художница, бездомная",
     rating: -5,
     show_rating: true,
-    status_code: "active",
     status_text_id: "alive",
     status_note: "",
-    avatar: "",
     album_link: "https://vk.ru/album-240633896_314190006",
     discussion_link: "https://vk.ru/topic-240633896_69593216?offset=0",
     lore_link: "",
@@ -379,6 +369,32 @@ window.CHARACTERS = [
     role_in_city: "Воровка, художница, бездомная",
 
     facts: "Страдает от болей в малом тазу и психогенного мутизма.\nНенавидит мужчин, признаёт только женщин.\nТонко чувствует настроения людей и среды.\nЛюбит выпечку.\nБоится врачей.\nЖивотные – её отдушина.\nС детства обожает кинематограф и анимацию."
+  },
+    /* ---------- ТОМАС БЕРГ ---------- */
+  {
+    id: "thomas_berg",
+    name: "Томас Берг",
+    is_npc: false,
+    is_leader: false,
+    faction_ids: ["none"],
+    profession: "Швейцар в отеле «Bergruh Hotel»",
+    rating: 0,
+    show_rating: true,
+    status_text_id: "alive",
+    status_note: "",
+    album_link: "https://vk.ru/album-240633896_314282381",
+    discussion_link: "https://vk.ru/topic-240633896_69634595?offset=0",
+    lore_link: "",
+
+    biography: "В конце 1950-х шведское государство переживало экономический подъём: промышленность развивалась очень быстро, развернулось масштабное жилищное строительство. Но прокормить пятерых детей на скромное жалованье оказывалось делом нелёгким. Родители уходили из дома с рассветом, а отцу семейства часто выпадали ночные дежурства. Уже с восьми лет мальчику приходилось быть и нянькой, и кормильцем для младших. Личные увлечения и досуг отодвинулись на задний план. Возложенные обязанности он исполнял без всяких жалоб, постепенно увядая: к двадцати годам тело его стало ужасно худым, почти дистрофичным, а вид пугал окружающих. В таком состоянии найти достойную спутницу жизни весьма непросто… хотя причина заключалась не только в этом. Годами он хранил молчание, скрывая внутри то, что нещадно мучило его, стоило лишь задуматься о собственной участи. Ему было 19 лет, когда он сел в вагон поезда, шедшего в Мальмё. Выбор пал на Провиденс и гостиничный менеджмент — это направление казалось ему практичным. План был простой: уехать на год, набраться опыта, окрепнуть и встать на ноги. Но судьба распорядилась иначе. Обменная программа, задуманная как временный мостик, превратилась в единственную дорогу к новой жизни.",
+
+    appearance: "27 лет; 178 см; 54 кг. Миловидность лицу придаёт мягкость очертаний, тогда как взор ярко-зелёных очей оказывается на редкость пронзительным. Наивная прямота, сквозящая в нём, вызывает у окружающих двойную реакцию: одни умиляются, другие же переходят на снисходительно-покровительственный тон. Примечательна и его фигура: при широких плечах талия остаётся узкой, отчего в свободном форменном пальто его иногда принимают за «фрейлейн». Впрочем, подобной хрупкости легко отыскать вполне прозаическое объяснение — анемия, долгие периоды без сна, заметная утомляемость. Порой случаются обмороки, пугающие приезжих постояльцев; для коллег же это давно превратилось в заурядную часть досуга.",
+
+    character: "Наивный по натуре. Сарказм до него доходит не всегда, а грубость, которую большинство просто отмахнуло бы, способна его по-настоящему огорчить. По мнению окружающих, в бытовых вопросах он несколько несообразителен: очереди его сбивают с толку, в бумагах он путается, а ключи от номеров то и дело не специально перемешивает. Деления на хороших и плохих людей для него не существует — скорее он различает оттенки, чудачества, мелкие трагедии и мелкие радости. О себе Томас вряд ли что-то поведает: ему привычнее оставаться простой стенкой, внимать и разглядывать окружающих, а не выставлять напоказ собственную персону. Когда кто-то пытается «подойти» к нему ближе, он начинает теряться.  Антиполитичен. Для него это лишь шум, мешающий нормально жить. Газет он не читает, о границах не спорит и на голосование не ходит — во всяком случае, до тех пор, пока это не заденет его напрямую.",
+
+    role_in_city: "Швейцар в отеле «Bergruh Hotel».",
+
+    facts: "Акцент выдаёт в нём шведа, но родную речь он понемногу забывает.\nТело густо усеяно родинками.\nПодкармливает бродячих кошек, однако завести собственных ему не позволяют.\nЖивёт в тесной комнатке под самой крышей гостиницы.\nЕму по вкусу глупенькие романы, хотя достать их крайне тяжело.\nКогда-то играл на скрипке."
   },
 ];
 
